@@ -1,0 +1,23 @@
+[package]
+name     = "Skeleton"
+version  = "0.1.0"
+standard = "c++23"
+
+[package.metadata.huxerui]
+library   = "HuxerUI::Skeleton"
+name      = "Skeleton"
+id        = "org.huxerui.lib.skeleton"
+namespace = "huxerui::skeleton"
+
+[dependencies]
+huxerui.huxerui = "0.8.0"
+
+[targets.huxerui_skeleton]
+kind = "lib"
+
+[lib]
+path = "modules/Skeleton.cppm"
+
+[build]
+sources      = []
+include_dirs = ["include"]

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Lib-Skeleton Preview
+Exec=example_lib_skeleton
+Icon=example_lib_skeleton
+Categories=Utility;
+Terminal=false
