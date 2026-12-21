@@ -4,6 +4,12 @@ Lib-Skeleton provides loading placeholders for [HuxerUI](https://github.com/Huxe
 
 The library depends only on HuxerUI Core. All public APIs are in `huxerui::skeleton`.
 
+## Showcase
+
+![A highlight sweeps across an article placeholder before the author, cover, and text fade in](docs/showcase/article-loading.webp)
+
+The [article preview](examples/preview) uses one `SkeletonGroup` for the avatar, cover, and text. Select **Show content** to see the transition, then switch to **Pulse** to compare loading styles.
+
 ## Integration
 
 Use the HuxerUI 0.8.0 SDK with CMake 3.20 or later and C++20, or use mcpp with C++23. Both build systems can fetch Lib-Skeleton directly from Git.
