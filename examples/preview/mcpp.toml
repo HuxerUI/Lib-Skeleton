@@ -9,7 +9,7 @@ name = "Lib-Skeleton Preview"
 id   = "org.huxerui.lib.skeleton.preview"
 
 [dependencies]
-huxerui.huxerui = "0.8.0"
+huxerui.huxerui = "0.9.0"
 Skeleton = { path = "../.." }
 
 # `app` is a program on the desktop and the Web and the application's shared library on Android.

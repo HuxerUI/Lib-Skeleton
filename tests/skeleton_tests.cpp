@@ -7,6 +7,7 @@
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 
 using namespace std::chrono_literals;
 using namespace huxerui;
@@ -21,9 +22,28 @@ void Check(bool ok, const char* message) {
   }
 }
 
+bool HasUniformCornerRadii(const std::string& snapshot, const std::string& radius) {
+  std::size_t pos = 0;
+  while ((pos = snapshot.find("corner_radii {\n", pos)) != std::string::npos) {
+    const std::size_t end = snapshot.find('}', pos);
+    if (end == std::string::npos) {
+      return false;
+    }
+    const std::string_view block(snapshot.data() + pos, end - pos);
+    if (block.find("top_left=" + radius) != std::string_view::npos &&
+        block.find("top_right=" + radius) != std::string_view::npos &&
+        block.find("bottom_right=" + radius) != std::string_view::npos &&
+        block.find("bottom_left=" + radius) != std::string_view::npos) {
+      return true;
+    }
+    pos = end + 1;
+  }
+  return false;
+}
+
 void TestLayout() {
   const Application app([]() -> View {
-    ThemeDefinition theme = FlatThemeDefinition();
+    ThemeDefinition theme = HuxerThemeDefinition();
     theme.Set(SkeletonStyle{.animation = SkeletonAnimation::Static});
     return Theme(
         theme,
@@ -49,12 +69,12 @@ void TestLayout() {
   Check(ui.Find(UiSelector::Key("avatar")).One().size == Size{44.0F, 44.0F}, "Avatar size");
   Check(ui.Find(UiSelector::Key("summary")).One().size == Size{304.0F, 38.0F}, "Compact summary size");
   Check(ui.Find(UiSelector::Key("cover")).One().size == Size{180.0F, 60.0F}, "Box size");
-  Check(ui.Find(UiSelector::Key("title")).One().size == Size{120.0F, FlatLightThemeSpec().typography.title_large},
+  Check(ui.Find(UiSelector::Key("title")).One().size == Size{120.0F, HuxerLightThemeSpec().typography.title_large},
         "Title typography and explicit width");
   const auto snapshot = ui.CaptureSnapshot().ToString();
   Check(snapshot.find("width=152.000000") != std::string::npos, "Last line width fraction");
-  Check(snapshot.find("corner_radius=10.000000") != std::string::npos, "Box corner override");
-  Check(snapshot.find("corner_radius=22.000000") != std::string::npos, "Circle radius");
+  Check(HasUniformCornerRadii(snapshot, "10.000000"), "Box corner override");
+  Check(HasUniformCornerRadii(snapshot, "22.000000"), "Circle radius");
   Check(snapshot.find("opacity=0.") == std::string::npos, "Disabled appearance must not dim the fill");
   ui.SetWindowMetrics({.viewport = {960.0F, 600.0F}});
   ui.Pump();
@@ -69,9 +89,9 @@ void TestMotionAndTheme() {
     dark = UseState(false);
     reduced = UseState(false);
     animation = UseState(SkeletonAnimation::Shimmer);
-    auto theme = dark ? FlatDarkThemeSpec() : FlatLightThemeSpec();
+    auto theme = dark ? HuxerDarkThemeSpec() : HuxerLightThemeSpec();
     theme.motion.reduced_motion = reduced;
-    auto definition = FlatThemeDefinition(theme);
+    auto definition = HuxerThemeDefinition(theme);
     definition.Set(SkeletonStyle{.animation = SkeletonAnimation::Static});
     return Theme(
         definition,
