@@ -3,7 +3,7 @@ module;
 #include <typeinfo>
 #include <huxerui/skeleton.h>
 
-export module Skeleton;
+export module huxerui.skeleton;
 
 export import huxerui;
 

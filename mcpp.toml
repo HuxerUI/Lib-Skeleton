@@ -1,7 +1,11 @@
 [package]
-name     = "Skeleton"
+namespace   = "huxerui"
+name     = "skeleton"
 version  = "0.1.0"
 standard = "c++23"
+license     = "MIT"
+repo        = "https://github.com/HuxerUI/Lib-Skeleton"
+description = "Loading skeleton placeholders and shimmer overlays for HuxerUI"
 
 [package.metadata.huxerui]
 library   = "HuxerUI::Skeleton"
@@ -10,13 +14,13 @@ id        = "org.huxerui.lib.skeleton"
 namespace = "huxerui::skeleton"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
+huxerui.huxerui = "0.9.6"
 
 [targets.huxerui_skeleton]
 kind = "lib"
 
 [lib]
-path = "modules/Skeleton.cppm"
+path = "modules/skeleton.cppm"
 
 [build]
 sources      = []
